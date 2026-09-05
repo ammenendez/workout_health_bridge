@@ -1,0 +1,1390 @@
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthConstants.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthConstants.kt
+@@ -106,6 +106,8 @@
+         TOTAL_CALORIES_BURNED to TotalCaloriesBurnedRecord::class,
+         MENSTRUATION_FLOW to MenstruationFlowRecord::class,
+         SPEED to SpeedRecord::class,
++        "STEP_CADENCE" to StepsCadenceRecord::class,
++        "ELEVATION_GAIN" to ElevationGainedRecord::class,
+         ACTIVITY_INTENSITY to ActivityIntensityRecord::class,
+         SKIN_TEMPERATURE to SkinTemperatureRecord::class,
+     )
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataChanges.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataChanges.kt
+@@ -48,7 +48,7 @@
+             }
+             val classType = HealthConstants.mapToType[type]
+             if (classType == null) {
+-                Log.w("FLUTTER_HEALTH::ERROR", "Datatype $type not found in HC")
++                Unit // Logging removed for privacy.
+                 result.success(null)
+                 return
+             }
+@@ -62,8 +62,8 @@
+                 )
+                 Handler(context.mainLooper).run { result.success(token) }
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error fetching changes token: ${e.message}")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(null)
+             }
+         }
+@@ -141,8 +141,8 @@
+                 )
+                 Handler(context.mainLooper).run { result.success(payload) }
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error fetching changes: ${e.message}")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(null)
+             }
+         }
+@@ -178,6 +178,8 @@
+         is TotalCaloriesBurnedRecord -> listOf(HealthConstants.TOTAL_CALORIES_BURNED)
+         is MenstruationFlowRecord -> listOf(HealthConstants.MENSTRUATION_FLOW)
+         is SpeedRecord -> listOf(HealthConstants.SPEED)
++        is StepsCadenceRecord -> listOf("STEP_CADENCE")
++        is ElevationGainedRecord -> listOf("ELEVATION_GAIN")
+         is ActivityIntensityRecord -> listOf(HealthConstants.ACTIVITY_INTENSITY)
+         else -> emptyList()
+     }
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataConverter.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataConverter.kt
+@@ -113,6 +113,10 @@
+                 createInstantRecord(metadata, sample.time, sample.beatsPerMinute)
+             }
+ 
++            is StepsCadenceRecord -> record.samples.map { sample ->
++                createInstantRecord(metadata, sample.time, sample.rate)
++            }
++            is ElevationGainedRecord -> listOf(createIntervalRecord(metadata, record.startTime, record.endTime, record.elevation.inMeters))
+             is SpeedRecord -> record.samples.map { sample ->
+                 createInstantRecord(metadata, sample.time, sample.speed.inMetersPerSecond)
+             }
+@@ -185,7 +189,7 @@
+      */
+     private fun createBaseRecord(metadata: Metadata): MutableMap<String, Any?> = mutableMapOf(
+         "uuid" to metadata.id,
+-        "source_id" to "",
++        "source_id" to metadata.dataOrigin.packageName,
+         "source_name" to metadata.dataOrigin.packageName,
+         "recording_method" to metadata.recordingMethod
+     )
+@@ -281,7 +285,7 @@
+                 "value" to ChronoUnit.MINUTES.between(stage.startTime, stage.endTime),
+                 "date_from" to stage.startTime.toEpochMilli(),
+                 "date_to" to stage.endTime.toEpochMilli(),
+-                "source_id" to "",
++                "source_id" to metadata.dataOrigin.packageName,
+                 "source_name" to metadata.dataOrigin.packageName,
+             )
+         )
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataOperations.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataOperations.kt
+@@ -72,8 +72,8 @@
+      * @return List<String>? List of permission strings, or null if invalid types provided
+      */
+     fun preparePermissionsList(call: MethodCall): List<String>? {
+-        Log.i("FLUTTER_HEALTH", "preparePermissionsList")
+-        Log.i("FLUTTER_HEALTH", "call: $call")
++        Unit // Logging removed for privacy.
++        Unit // Logging removed for privacy.
+         val args = call.arguments as HashMap<*, *>
+         val types = (args["types"] as? ArrayList<*>)?.filterIsInstance<String>()!!
+         val permissions = (args["permissions"] as? ArrayList<*>)?.filterIsInstance<Int>()!!
+@@ -90,7 +90,7 @@
+      */
+     fun revokePermissions(call: MethodCall, result: Result) {
+         scope.launch {
+-            Log.i("FLUTTER_HEALTH", "Revoking all Health Connect permissions")
++            Unit // Logging removed for privacy.
+             healthConnectClient.permissionController.revokeAllPermissions()
+         }
+         result.success(true)
+@@ -196,7 +196,7 @@
+         val endTime = Instant.ofEpochMilli(call.argument<Long>("endTime")!!)
+ 
+         if (!HealthConstants.mapToType.containsKey(type)) {
+-            Log.w("FLUTTER_HEALTH::ERROR", "Datatype $type not found in HC")
++            Unit // Logging removed for privacy.
+             result.success(false)
+             return
+         }
+@@ -210,12 +210,9 @@
+                         timeRangeFilter = TimeRangeFilter.between(startTime, endTime),
+                 )
+                 result.success(true)
+-                Log.i(
+-                        "FLUTTER_HEALTH::SUCCESS",
+-                        "Successfully deleted $type records between $startTime and $endTime"
+-                )
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error deleting $type records: ${e.message}")
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -234,7 +231,7 @@
+         val uuid = (arguments?.get("uuid") as? String)!!
+ 
+         if (!HealthConstants.mapToType.containsKey(dataTypeKey)) {
+-            Log.w("FLUTTER_HEALTH::ERROR", "Datatype $dataTypeKey not found in HC")
++            Unit // Logging removed for privacy.
+             result.success(false)
+             return
+         }
+@@ -249,14 +246,11 @@
+                         clientRecordIdsList = emptyList()
+                 )
+                 result.success(true)
+-                Log.i(
+-                        "FLUTTER_HEALTH::SUCCESS",
+-                        "[Health Connect] Record with UUID $uuid was successfully deleted!"
+-                )
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error deleting record with UUID: $uuid")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -275,7 +269,7 @@
+         val recordId = listOfNotNull(arguments["recordId"] as? String)
+         val clientRecordId = listOfNotNull(arguments["clientRecordId"] as? String)
+         if (!HealthConstants.mapToType.containsKey(dataTypeKey)) {
+-            Log.w("FLUTTER_HEALTH::ERROR", "Datatype $dataTypeKey not found in HC")
++            Unit // Logging removed for privacy.
+             result.success(false)
+             return
+         }
+@@ -290,12 +284,9 @@
+                 )
+                 result.success(true)
+             } catch (e: Exception) {
+-                Log.e(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "Error deleting record with ClientRecordId: $clientRecordId"
+-                )
+-                Log.e("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -337,7 +328,7 @@
+                 continue
+             }
+             if (!HealthConstants.mapToType.containsKey(typeKey)) {
+-                Log.w("FLUTTER_HEALTH::ERROR", "Datatype $typeKey not found in HC")
++                Unit // Logging removed for privacy.
+                 return null
+             }
+ 
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataReader.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataReader.kt
+@@ -50,10 +50,7 @@
+         val healthConnectData = mutableListOf<Map<String, Any?>>()
+         val recordingMethodsToFilter = call.argument<List<Int>>("recordingMethodsToFilter")!!
+ 
+-        Log.i(
+-            "FLUTTER_HEALTH",
+-            "Getting data for $dataType with unit $dataUnit between $startTime and $endTime, filtering by $recordingMethodsToFilter"
+-        )
++        Unit // Logging removed for privacy.
+ 
+         scope.launch {
+             try {
+@@ -78,6 +75,10 @@
+                         grantedPermissions.contains(requiredPermission)
+                     }
+ 
++                if (!authorizedTypeMap.containsKey(dataType)) {
++                    result.error("permissionDenied", "Health read permission is missing", null)
++                    return@launch
++                }
+                 authorizedTypeMap[dataType]?.let { classType ->
+                     val records = mutableListOf<Record>()
+ 
+@@ -94,7 +95,9 @@
+                     records.addAll(response.records)
+ 
+                     // Continue making requests while there is a page token
++                    val seenPageTokens = mutableSetOf<String>()
+                     while (!pageToken.isNullOrEmpty()) {
++                        check(seenPageTokens.add(pageToken)) { "Repeated page token" }
+                         request = ReadRecordsRequest(
+                             recordType = classType,
+                             timeRangeFilter = TimeRangeFilter.between(startTime, endTime),
+@@ -126,12 +129,9 @@
+                 }
+                 Handler(context.mainLooper).run { result.success(healthConnectData) }
+             } catch (e: Exception) {
+-                Log.i(
+-                    "FLUTTER_HEALTH::ERROR",
+-                    "Unable to return $dataType due to the following exception:"
+-                )
+-                Log.e("FLUTTER_HEALTH::ERROR", Log.getStackTraceString(e))
+-                result.success(emptyList<Map<String, Any?>>()) // Return empty list instead of null
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                result.error("read_failed", "Health data read failed", null)
+             }
+         }
+     }
+@@ -169,20 +169,17 @@
+ 
+                     Handler(context.mainLooper).run { result.success(point) }
+                 } catch (e: Exception) {
+-                    Log.e(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "Error fetching workout route with UUID: $uuid"
+-                    )
+-                    Log.e("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                    Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
+-                    result.success(null)
++                    Unit // Logging removed for privacy.
++                    Unit // Logging removed for privacy.
++                    Unit // Logging removed for privacy.
++                    result.error("read_failed", "Health data read failed", null)
+                 }
+             }
+             return
+         }
+ 
+         if (!HealthConstants.mapToType.containsKey(dataType)) {
+-            Log.w("FLUTTER_HEALTH::ERROR", "Datatype $dataType not found in HC")
++            Unit // Logging removed for privacy.
+             result.success(null)
+             return
+         }
+@@ -192,7 +189,7 @@
+         scope.launch {
+             try {
+ 
+-                Log.i("FLUTTER_HEALTH", "Getting $uuid with $classType")
++                Unit // Logging removed for privacy.
+ 
+                 // Execute the request
+                 val response = healthConnectClient.readRecord(classType, uuid)
+@@ -237,21 +234,18 @@
+                         }
+                     }
+ 
+-                    Log.i(
+-                        "FLUTTER_HEALTH",
+-                        "Success: $healthPoint"
+-                    )
++                    Unit // Logging removed for privacy.
+ 
+                     Handler(context.mainLooper).run { result.success(healthPoint) }
+                 } else {
+-                    Log.e("FLUTTER_HEALTH::ERROR", "Record not found for UUID: $uuid")
++                    Unit // Logging removed for privacy.
+                     result.success(null)
+                 }
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error fetching record with UUID: $uuid")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
+-                result.success(null)
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                result.error("read_failed", "Health data read failed", null)
+             }
+         }
+     }
+@@ -265,10 +259,7 @@
+     ) {
+         val workoutPermission = HealthPermission.getReadPermission(ExerciseSessionRecord::class)
+         if (!grantedPermissions.contains(workoutPermission)) {
+-            Log.w(
+-                "FLUTTER_HEALTH",
+-                "Workout route access requires ExerciseSession read permission"
+-            )
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+@@ -282,7 +273,9 @@
+         var pageToken = response.pageToken
+         sessions.addAll(response.records)
+ 
++        val seenRouteTokens = mutableSetOf<String>()
+         while (!pageToken.isNullOrEmpty()) {
++            check(seenRouteTokens.add(pageToken)) { "Repeated route page token" }
+             request = ReadRecordsRequest(
+                 recordType = ExerciseSessionRecord::class,
+                 timeRangeFilter = TimeRangeFilter.between(startTime, endTime),
+@@ -436,7 +429,7 @@
+                             "date_from" to durationResult.startTime.toEpochMilli(),
+                             "date_to" to durationResult.endTime.toEpochMilli(),
+                             "source_name" to packageNames,
+-                            "source_id" to "",
++                            "source_id" to packageNames,
+                             "is_manual_entry" to packageNames.contains("user_input")
+                         )
+                         healthConnectData.add(data)
+@@ -444,12 +437,9 @@
+                 }
+                 Handler(context.mainLooper).run { result.success(healthConnectData) }
+             } catch (e: Exception) {
+-                Log.i(
+-                    "FLUTTER_HEALTH::ERROR",
+-                    "Unable to return $dataType due to the following exception:"
+-                )
+-                Log.e("FLUTTER_HEALTH::ERROR", Log.getStackTraceString(e))
+-                result.success(null)
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                result.error("read_failed", "Health data read failed", null)
+             }
+         }
+     }
+@@ -509,15 +499,12 @@
+                 )
+                 val stepsInInterval = response[StepsRecord.COUNT_TOTAL] ?: 0L
+ 
+-                Log.i("FLUTTER_HEALTH::SUCCESS", "returning $stepsInInterval steps")
++                Unit // Logging removed for privacy.
+                 result.success(stepsInInterval)
+             } catch (e: Exception) {
+-                Log.e(
+-                    "FLUTTER_HEALTH::ERROR",
+-                    "Unable to return steps due to the following exception:"
+-                )
+-                Log.e("FLUTTER_HEALTH::ERROR", Log.getStackTraceString(e))
+-                result.success(null)
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                result.error("read_failed", "Health data read failed", null)
+             }
+         }
+     }
+@@ -553,18 +540,12 @@
+                 )
+                 val totalSteps = filteredRecords.sumOf { (it as StepsRecord).count.toInt() }
+                 
+-                Log.i(
+-                    "FLUTTER_HEALTH::SUCCESS",
+-                    "returning $totalSteps steps (excluding manual entries)"
+-                )
++                Unit // Logging removed for privacy.
+                 result.success(totalSteps)
+             } catch (e: Exception) {
+-                Log.e(
+-                    "FLUTTER_HEALTH::ERROR",
+-                    "Unable to return steps due to the following exception:"
+-                )
+-                Log.e("FLUTTER_HEALTH::ERROR", Log.getStackTraceString(e))
+-                result.success(null)
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                result.error("read_failed", "Health data read failed", null)
+             }
+         }
+     }
+@@ -595,51 +576,7 @@
+         for (rec in filteredRecords) {
+             val record = rec as ExerciseSessionRecord
+             
+-            // Get distance data
+-            val distanceRequest = healthConnectClient.readRecords(
+-                ReadRecordsRequest(
+-                    recordType = DistanceRecord::class,
+-                    timeRangeFilter = TimeRangeFilter.between(
+-                        record.startTime,
+-                        record.endTime,
+-                    ),
+-                ),
+-            )
+-            var totalDistance = 0.0
+-            for (distanceRec in distanceRequest.records) {
+-                totalDistance += distanceRec.distance.inMeters
+-            }
+-
+-            // Get energy burned data
+-            val energyBurnedRequest = healthConnectClient.readRecords(
+-                ReadRecordsRequest(
+-                    recordType = TotalCaloriesBurnedRecord::class,
+-                    timeRangeFilter = TimeRangeFilter.between(
+-                        record.startTime,
+-                        record.endTime,
+-                    ),
+-                ),
+-            )
+-            var totalEnergyBurned = 0.0
+-            for (energyBurnedRec in energyBurnedRequest.records) {
+-                totalEnergyBurned += energyBurnedRec.energy.inKilocalories
+-            }
+-
+-            // Get steps data
+-            val stepRequest = healthConnectClient.readRecords(
+-                ReadRecordsRequest(
+-                    recordType = StepsRecord::class,
+-                    timeRangeFilter = TimeRangeFilter.between(
+-                        record.startTime,
+-                        record.endTime
+-                    ),
+-                ),
+-            )
+-            var totalSteps = 0.0
+-            for (stepRec in stepRequest.records) {
+-                totalSteps += stepRec.count
+-            }
+-
++            // Metrics are read separately by the bridge, with origin and permission checks.
+             // Add final datapoint
+             healthConnectData.add(
+                 mapOf<String, Any?>(
+@@ -649,16 +586,16 @@
+                                 .filterValues { it == record.exerciseType }
+                                 .keys
+                                 .firstOrNull() ?: "OTHER"),
+-                    "totalDistance" to if (totalDistance == 0.0) null else totalDistance,
++                    "totalDistance" to null,
+                     "totalDistanceUnit" to "METER",
+-                    "totalEnergyBurned" to if (totalEnergyBurned == 0.0) null else totalEnergyBurned,
++                    "totalEnergyBurned" to null,
+                     "totalEnergyBurnedUnit" to "KILOCALORIE",
+-                    "totalSteps" to if (totalSteps == 0.0) null else totalSteps,
++                    "totalSteps" to null,
+                     "totalStepsUnit" to "COUNT",
+                     "unit" to "MINUTES",
+                     "date_from" to record.startTime.toEpochMilli(),
+                     "date_to" to record.endTime.toEpochMilli(),
+-                    "source_id" to "",
++                    "source_id" to record.metadata.dataOrigin.packageName,
+                     "source_name" to record.metadata.dataOrigin.packageName,
+                 ),
+             )
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataWriter.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthDataWriter.kt
+@@ -142,10 +142,7 @@
+         val recordingMethod = call.argument<Int>("recordingMethod")!!
+         val deviceType: Int? = call.argument<Int>("deviceType")
+ 
+-        Log.i(
+-                "FLUTTER_HEALTH",
+-                "Writing data for $type between $startTime and $endTime, value: $value, recording method: $recordingMethod"
+-        )
++        Unit // Logging removed for privacy.
+ 
+         val metadata: Metadata = buildMetadata(
+             recordingMethod = recordingMethod,
+@@ -166,7 +163,7 @@
+                 healthConnectClient.insertRecords(listOf(record))
+                 result.success(true)
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error writing $type: ${e.message}")
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -200,14 +197,11 @@
+                                 )
+                                 healthConnectClient.insertRecords(listOf(record))
+                                 result.success(true)
+-                                Log.i("FLUTTER_HEALTH::SUCCESS", "[Health Connect] Activity intensity was successfully added!")
++                                Unit // Logging removed for privacy.
+                         } catch (e: Exception) {
+-                                Log.e(
+-                                                "FLUTTER_HEALTH::ERROR",
+-                                                "[Health Connect] There was an error adding the activity intensity record"
+-                                )
+-                                Log.e("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                                Log.e("FLUTTER_HEALTH::ERROR", e.stackTraceToString())
++                                Unit // Logging removed for privacy.
++                                Unit // Logging removed for privacy.
++                                Unit // Logging removed for privacy.
+                                 result.success(false)
+                         }
+                 }
+@@ -231,10 +225,7 @@
+         val recordingMethod = call.argument<Int>("recordingMethod")!!
+         val deviceType: Int? = call.argument<Int>("deviceType")
+ 
+-        Log.i(
+-                "FLUTTER_HEALTH",
+-                "Writing data for $type between $startTime and $endTime, value: $value, recording method: $recordingMethod"
+-        )
++        Unit // Logging removed for privacy.
+ 
+         val metadata: Metadata = buildMetadata(
+             recordingMethod = recordingMethod,
+@@ -259,17 +250,14 @@
+                 val insertedUUID = insertResponse.recordIdsList.firstOrNull() ?: ""
+ 
+                 if (insertedUUID.isEmpty()) {
+-                    Log.e("FLUTTER_HEALTH::ERROR", "UUID is empty! No records were inserted.")
++                    Unit // Logging removed for privacy.
+                 } else {
+-                    Log.i(
+-                        "FLUTTER_HEALTH::SUCCESS",
+-                        "[Health Connect] Workout $insertedUUID was successfully added!"
+-                    )
++                    Unit // Logging removed for privacy.
+                 }
+ 
+                 result.success(insertedUUID)
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error writing $type: ${e.message}")
++                Unit // Logging removed for privacy.
+                 result.success("")
+             }
+         }
+@@ -299,7 +287,7 @@
+ 
+         if (!HealthConstants.workoutTypeMap.containsKey(type)) {
+             result.success(false)
+-            Log.w("FLUTTER_HEALTH::ERROR", "[Health Connect] Workout type not supported")
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+@@ -353,14 +341,11 @@
+ 
+                 healthConnectClient.insertRecords(list)
+                 result.success(true)
+-                Log.i("FLUTTER_HEALTH::SUCCESS", "[Health Connect] Workout was successfully added!")
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.w(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "[Health Connect] There was an error adding the workout",
+-                )
+-                Log.w("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.w("FLUTTER_HEALTH::ERROR", e.stackTrace.toString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -390,10 +375,7 @@
+ 
+         if (!HealthConstants.workoutTypeMap.containsKey(type)) {
+             result.success("")
+-            Log.w(
+-                "FLUTTER_HEALTH::ERROR",
+-                "[Health Connect] Workout type not supported"
+-            )
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+@@ -452,22 +434,16 @@
+                 val insertedUUID = insertResponse.recordIdsList.firstOrNull() ?: ""
+ 
+                 if (insertedUUID.isEmpty()) {
+-                    Log.e("FLUTTER_HEALTH::ERROR", "UUID is empty! No records were inserted.")
++                    Unit // Logging removed for privacy.
+                 }
+ 
+-                Log.i(
+-                    "FLUTTER_HEALTH::SUCCESS",
+-                    "[Health Connect] Workout $insertedUUID was successfully added!"
+-                )
++                Unit // Logging removed for privacy.
+ 
+                 result.success(insertedUUID)
+             } catch (e: Exception) {
+-                Log.w(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "[Health Connect] There was an error adding the workout",
+-                )
+-                Log.w("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.w("FLUTTER_HEALTH::ERROR", e.stackTrace.toString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success("")
+             }
+         }
+@@ -509,17 +485,11 @@
+                         ),
+                 )
+                 result.success(true)
+-                Log.i(
+-                        "FLUTTER_HEALTH::SUCCESS",
+-                        "[Health Connect] Blood pressure was successfully added!",
+-                )
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.w(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "[Health Connect] There was an error adding the blood pressure",
+-                )
+-                Log.w("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.w("FLUTTER_HEALTH::ERROR", e.stackTrace.toString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -674,14 +644,11 @@
+                 )
+                 healthConnectClient.insertRecords(list)
+                 result.success(true)
+-                Log.i("FLUTTER_HEALTH::SUCCESS", "[Health Connect] Meal was successfully added!")
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.w(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "[Health Connect] There was an error adding the meal",
+-                )
+-                Log.w("FLUTTER_HEALTH::ERROR", e.message ?: "unknown error")
+-                Log.w("FLUTTER_HEALTH::ERROR", e.stackTrace.toString())
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -733,12 +700,9 @@
+ 
+                 healthConnectClient.insertRecords(listOf(speedRecord))
+                 result.success(true)
+-                Log.i(
+-                        "FLUTTER_HEALTH::SUCCESS",
+-                        "Successfully wrote ${speedSamples.size} speed samples"
+-                )
++                Unit // Logging removed for privacy.
+             } catch (e: Exception) {
+-                Log.e("FLUTTER_HEALTH::ERROR", "Error writing speed data: ${e.message}")
++                Unit // Logging removed for privacy.
+                 result.success(false)
+             }
+         }
+@@ -1021,30 +985,27 @@
+                             metadata = metadata,
+                     )
+             BLOOD_PRESSURE_SYSTOLIC -> {
+-                Log.e("FLUTTER_HEALTH::ERROR", "You must use the [writeBloodPressure] API")
++                Unit // Logging removed for privacy.
+                 null
+             }
+             BLOOD_PRESSURE_DIASTOLIC -> {
+-                Log.e("FLUTTER_HEALTH::ERROR", "You must use the [writeBloodPressure] API")
++                Unit // Logging removed for privacy.
+                 null
+             }
+             WORKOUT -> {
+-                Log.e("FLUTTER_HEALTH::ERROR", "You must use the [writeWorkoutData] API")
++                Unit // Logging removed for privacy.
+                 null
+             }
+             NUTRITION -> {
+-                Log.e("FLUTTER_HEALTH::ERROR", "You must use the [writeMeal] API")
++                Unit // Logging removed for privacy.
+                 null
+             }
+                         ACTIVITY_INTENSITY -> {
+-                                Log.e("FLUTTER_HEALTH::ERROR", "You must use the [writeActivityIntensity] API")
++                                Unit // Logging removed for privacy.
+                                 null
+                         }
+             else -> {
+-                Log.e(
+-                        "FLUTTER_HEALTH::ERROR",
+-                        "The type $type was not supported by the Health plugin or you must use another API"
+-                )
++                Unit // Logging removed for privacy.
+                 null
+             }
+         }
+@@ -1192,10 +1153,7 @@
+                 workoutRouteBuilders.remove(builderId)
+                 result.success(mapOf("uuid" to workoutUUID))
+             } catch (e: Exception) {
+-                Log.e(
+-                    "FLUTTER_HEALTH::ERROR",
+-                    "Error finishing workout route: ${e.message}"
+-                )
++                Unit // Logging removed for privacy.
+                 result.error("ROUTE_ERROR", e.message, null)
+             }
+         }
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthPlugin.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthPlugin.kt
+@@ -287,17 +287,11 @@
+         if (!isReplySubmitted) {
+             if (permissionGranted.isEmpty()) {
+                 mResult?.success(false)
+-                Log.i(
+-                        "FLUTTER_HEALTH",
+-                        "Health Connect permissions were not granted! Make sure to declare the required permissions in the AndroidManifest.xml file."
+-                )
++                Unit // Logging removed for privacy.
+             } else {
+                 mResult?.success(true)
+-                Log.i(
+-                        "FLUTTER_HEALTH",
+-                        "${permissionGranted.size} Health Connect permissions were granted!"
+-                )
+-                Log.i("FLUTTER_HEALTH", "Permissions granted: $permissionGranted")
++                Unit // Logging removed for privacy.
++                Unit // Logging removed for privacy.
+             }
+             isReplySubmitted = true
+         }
+@@ -318,7 +312,7 @@
+ 
+         if (healthConnectRequestPermissionsLauncher == null) {
+             result.success(false)
+-            Log.i("FLUTTER_HEALTH", "Permission launcher not found")
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+@@ -345,7 +339,7 @@
+     private fun requestHealthDataHistoryAuthorization(call: MethodCall, result: Result) {
+         if (context == null || healthConnectRequestPermissionsLauncher == null) {
+             result.success(false)
+-            Log.i("FLUTTER_HEALTH", "Permission launcher not found")
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+@@ -366,7 +360,7 @@
+     private fun requestHealthDataInBackgroundAuthorization(call: MethodCall, result: Result) {
+         if (context == null || healthConnectRequestPermissionsLauncher == null) {
+             result.success(false)
+-            Log.i("FLUTTER_HEALTH", "Permission launcher not found")
++            Unit // Logging removed for privacy.
+             return
+         }
+ 
+--- a/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthRecordingFilter.kt
++++ b/third_party/health/android/src/main/kotlin/cachet/plugins/health/HealthRecordingFilter.kt
+@@ -30,12 +30,7 @@
+         return records.filter { record ->
+             val shouldInclude = !recordingMethodsToFilter.contains(record.metadata.recordingMethod)
+             
+-            Log.i(
+-                "FLUTTER_HEALTH",
+-                "Filtering record with recording method ${record.metadata.recordingMethod}, " +
+-                "filtering by $recordingMethodsToFilter. " +
+-                "Result: $shouldInclude"
+-            )
++            Unit // Logging removed for privacy.
+             
+             shouldInclude
+         }
+--- a/third_party/health/ios/health/Sources/health/HealthDataOperations.swift
++++ b/third_party/health/ios/health/Sources/health/HealthDataOperations.swift
+@@ -59,7 +59,7 @@
+ 
+         for (index, type) in types.enumerated() {
+             guard let sampleType = dataTypesDict[type] else {
+-                print("Warning: Health data type '\(type)' not found in dataTypesDict")
++                do {} // Logging removed for privacy.
+                 result(false)
+                 return
+             }
+@@ -124,9 +124,7 @@
+             if key == HealthConstants.NUTRITION {
+                 for nutritionType in nutritionList {
+                     guard let nutritionData = dataTypesDict[nutritionType] else {
+-                        print(
+-                            "Warning: Nutrition data type '\(nutritionType)' not found in dataTypesDict"
+-                        )
++                        do {} // Logging removed for privacy.
+                         continue
+                     }
+                     let access = permissions[index]
+@@ -170,9 +168,7 @@
+                 }
+ 
+                 if dataTypesDict[key] == nil, characteristicsTypesDict[key] == nil {
+-                    print(
+-                        "Warning: Health data type '\(key)' not found in dataTypesDict or characteristicsTypesDict"
+-                    )
++                    do {} // Logging removed for privacy.
+                 }
+             }
+         }
+@@ -193,16 +189,14 @@
+         guard let arguments = call.arguments as? NSDictionary,
+               let dataTypeKey = arguments["dataTypeKey"] as? String
+         else {
+-            print("Error: Missing dataTypeKey in arguments")
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+ 
+         // Check if it's a characteristic type - these cannot be deleted
+         if characteristicsTypesDict[dataTypeKey] != nil {
+-            print(
+-                "Info: Cannot delete characteristic type '\(dataTypeKey)' - these are read-only system values"
+-            )
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+@@ -214,7 +208,7 @@
+         let dateTo = HealthUtilities.dateFromMilliseconds(endTime.doubleValue)
+ 
+         guard let dataType = dataTypesDict[dataTypeKey] else {
+-            print("Warning: Health data type '\(dataTypeKey)' not found in dataTypesDict")
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+@@ -236,9 +230,7 @@
+             guard let self else { return }
+ 
+             guard let samplesOrNil, error == nil else {
+-                print(
+-                    "Error querying \(dataType) samples: \(error?.localizedDescription ?? "Unknown error")"
+-                )
++                do {} // Logging removed for privacy.
+                 DispatchQueue.main.async {
+                     result(false)
+                 }
+@@ -247,7 +239,7 @@
+ 
+             // Chcek if there are any samples to delete
+             if samplesOrNil.isEmpty {
+-                print("Info: No \(dataType) samples found in the specified date range.")
++                do {} // Logging removed for privacy.
+                 DispatchQueue.main.async {
+                     result(true)
+                 }
+@@ -257,7 +249,7 @@
+             // Delete the retrieved objects from the HealthKit store
+             healthStore.delete(samplesOrNil) { success, error in
+                 if let err = error {
+-                    print("Error deleting \(dataType) Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -281,7 +273,7 @@
+         }
+ 
+         guard let dataTypeToRemove = dataTypesDict[dataTypeKey] else {
+-            print("Warning: Health data type '\(dataTypeKey)' not found in dataTypesDict")
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+@@ -309,7 +301,7 @@
+ 
+             healthStore.delete(samples) { success, error in
+                 if let error {
+-                    print("Error deleting sample with UUID \(uuid): \(error.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+--- a/third_party/health/ios/health/Sources/health/HealthDataReader.swift
++++ b/third_party/health/ios/health/Sources/health/HealthDataReader.swift
+@@ -363,7 +363,7 @@
+                     self.fetchEcgMeasurements(ecgSamples, result)
+                 } else {
+                     DispatchQueue.main.async {
+-                        print("Error getting ECG - only available on iOS 14.0 and above!")
++                        do {} // Logging removed for privacy.
+                         result(nil)
+                     }
+                 }
+@@ -660,7 +660,7 @@
+                     }
+                 } else {
+                     DispatchQueue.main.async {
+-                        print("Error getting ECG - only available on iOS 14.0 and above!")
++                        do {} // Logging removed for privacy.
+                         result(nil)
+                     }
+                 }
+@@ -1033,7 +1033,7 @@
+             dob = try healthStore.dateOfBirthComponents().date
+         } catch {
+             dob = nil
+-            print("Error retrieving date of birth: \(error)")
++            do {} // Logging removed for privacy.
+         }
+         return dob
+     }
+@@ -1046,7 +1046,7 @@
+             bioSex = try healthStore.biologicalSex().biologicalSex
+         } catch {
+             bioSex = nil
+-            print("Error retrieving biologicalSex: \(error)")
++            do {} // Logging removed for privacy.
+         }
+         return bioSex
+     }
+@@ -1059,7 +1059,7 @@
+             bloodType = try healthStore.bloodType().bloodType
+         } catch {
+             bloodType = nil
+-            print("Error retrieving blood type: \(error)")
++            do {} // Logging removed for privacy.
+         }
+         return bloodType
+     }
+@@ -1117,10 +1117,10 @@
+                     lock.unlock()
+                     group.leave()
+                 case let .error(e):
+-                    print("ECG query error: \(e)")
++                    do {} // Logging removed for privacy.
+                     group.leave()
+                 @unknown default:
+-                    print("ECG query unknown result")
++                    do {} // Logging removed for privacy.
+                     group.leave()
+                 }
+             }
+--- a/third_party/health/ios/health/Sources/health/HealthDataWriter.swift
++++ b/third_party/health/ios/health/Sources/health/HealthDataWriter.swift
+@@ -203,7 +203,7 @@
+         ]
+ 
+         guard let sampleType = dataTypesDict[type] else {
+-            print("Warning: Health data type '\(type)' not available on this iOS version.")
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+@@ -218,7 +218,7 @@
+             )
+         } else if let quantityType = sampleType as? HKQuantityType {
+             guard let hkUnit = unitDict[unit] else {
+-                print("Warning: Health data unit '\(unit)' not available on this iOS version.")
++                do {} // Logging removed for privacy.
+                 result(false)
+                 return
+             }
+@@ -229,7 +229,7 @@
+                 end: dateTo, metadata: metadata
+             )
+         } else {
+-            print("Warning: Unsupported HealthKit sample type for '\(type)'.")
++            do {} // Logging removed for privacy.
+             result(false)
+             return
+         }
+@@ -238,7 +238,7 @@
+             sample,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving \(type) Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -555,13 +555,13 @@
+             sample,
+             withCompletion: { (success, error) in
+                 if let err = error {
+-                    print("Error Saving \(type) Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     if success {
+                         // Return the UUID of the saved object
+                         if let savedSample = sample as? HKObject {
+-                            print("Saved: \(savedSample.uuid.uuidString)")
++                            do {} // Logging removed for privacy.
+                             result(savedSample.uuid.uuidString) // Return UUID as String
+                         } else {
+                             result("")
+@@ -628,7 +628,7 @@
+             audiogram,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Audiogram. Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -679,7 +679,7 @@
+             [blood_pressure_sample],
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Blood Pressure Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -747,7 +747,7 @@
+                 meal,
+                 withCompletion: { success, error in
+                     if let err = error {
+-                        print("Error Saving Meal Sample: \(err.localizedDescription)")
++                        do {} // Logging removed for privacy.
+                     }
+                     DispatchQueue.main.async {
+                         result(success)
+@@ -787,7 +787,7 @@
+             insulin_sample,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Insulin Delivery Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -841,7 +841,7 @@
+             sample,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Menstruation Flow Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -888,7 +888,7 @@
+             sample,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Mindfulness Session: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -945,7 +945,7 @@
+             workout,
+             withCompletion: { success, error in
+                 if let err = error {
+-                    print("Error Saving Workout. Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     result(success)
+@@ -999,13 +999,13 @@
+             workout,
+             withCompletion: { (success, error) in
+                 if let err = error {
+-                    print("Error Saving Workout. Sample: \(err.localizedDescription)")
++                    do {} // Logging removed for privacy.
+                 }
+                 DispatchQueue.main.async {
+                     if success {
+                         // Return the UUID of the saved object
+                         if let savedSample = workout as? HKWorkout {
+-                            print("Saved: \(savedSample.uuid.uuidString)")
++                            do {} // Logging removed for privacy.
+                             result(savedSample.uuid.uuidString) // Return UUID as String
+                         } else {
+                             result("")
+--- a/third_party/health/ios/health/Sources/health/HealthPlugin.swift
++++ b/third_party/health/ios/health/Sources/health/HealthPlugin.swift
+@@ -548,6 +548,10 @@
+     private func initializeIOS14Types() {
+         dataTypesDict[HealthConstants.ELECTROCARDIOGRAM] = HKSampleType.electrocardiogramType()
+         dataTypesDict[HealthConstants.WALKING_SPEED] = HKSampleType.quantityType(forIdentifier: .walkingSpeed)
++        if #available(iOS 16.0, *) {
++            dataTypesDict["RUNNING_SPEED"] = HKSampleType.quantityType(forIdentifier: .runningSpeed)
++            dataQuantityTypesDict["RUNNING_SPEED"] = HKQuantityType.quantityType(forIdentifier: .runningSpeed)
++        }
+ 
+         unitDict[HealthConstants.VOLT] = HKUnit.volt()
+         unitDict[HealthConstants.INCHES_OF_MERCURY] = HKUnit.inchesOfMercury()
+--- a/third_party/health/lib/health.g.dart
++++ b/third_party/health/lib/health.g.dart
+@@ -125,6 +125,9 @@
+   HealthDataType.DISTANCE_DELTA: 'DISTANCE_DELTA',
+   HealthDataType.WALKING_SPEED: 'WALKING_SPEED',
+   HealthDataType.SPEED: 'SPEED',
++  HealthDataType.RUNNING_SPEED: 'RUNNING_SPEED',
++  HealthDataType.STEP_CADENCE: 'STEP_CADENCE',
++  HealthDataType.ELEVATION_GAIN: 'ELEVATION_GAIN',
+   HealthDataType.MINDFULNESS: 'MINDFULNESS',
+   HealthDataType.WATER: 'WATER',
+   HealthDataType.SLEEP_ASLEEP: 'SLEEP_ASLEEP',
+@@ -276,12 +279,12 @@
+         _$HealthWorkoutActivityTypeEnumMap,
+         json['workoutActivityType'],
+       ),
+-      totalEnergyBurned: (json['totalEnergyBurned'] as num?)?.toInt(),
++      totalEnergyBurned: json['totalEnergyBurned'] as num?,
+       totalEnergyBurnedUnit: $enumDecodeNullable(
+         _$HealthDataUnitEnumMap,
+         json['totalEnergyBurnedUnit'],
+       ),
+-      totalDistance: (json['totalDistance'] as num?)?.toInt(),
++      totalDistance: json['totalDistance'] as num?,
+       totalDistanceUnit: $enumDecodeNullable(
+         _$HealthDataUnitEnumMap,
+         json['totalDistanceUnit'],
+--- a/third_party/health/lib/src/health_plugin.dart
++++ b/third_party/health/lib/src/health_plugin.dart
+@@ -63,9 +63,7 @@
+ 
+   /// Configure the health plugin. Must be called before using the plugin.
+   Future<void> configure() async {
+-    _deviceId = Platform.isAndroid
+-        ? (await _deviceInfo.androidInfo).id
+-        : (await _deviceInfo.iosInfo).identifierForVendor;
++    _deviceId = 'unknown';
+   }
+ 
+   /// Check if a given data type is available on the platform
+@@ -145,7 +143,7 @@
+     try {
+       await _channel.invokeMethod('revokePermissions');
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in revokePermissions(): $e');
++      ; // Logging removed for privacy.
+     }
+   }
+ 
+@@ -166,7 +164,7 @@
+ 
+       return _healthConnectSdkStatus;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in getHealthConnectSdkStatus(): $e');
++      ; // Logging removed for privacy.
+       return null;
+     }
+   }
+@@ -187,7 +185,7 @@
+     try {
+       await _channel.invokeMethod('installHealthConnect');
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in installHealthConnect(): $e');
++      ; // Logging removed for privacy.
+     }
+   }
+ 
+@@ -218,7 +216,7 @@
+       final status = await _channel.invokeMethod<bool>('isHealthDataHistoryAvailable');
+       return status ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in isHealthDataHistoryAvailable(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -237,7 +235,7 @@
+       final status = await _channel.invokeMethod<bool>('isHealthDataHistoryAuthorized');
+       return status ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in isHealthDataHistoryAuthorized(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -258,7 +256,7 @@
+       final bool? isAuthorized = await _channel.invokeMethod('requestHealthDataHistoryAuthorization');
+       return isAuthorized ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in requestHealthDataHistoryAuthorization(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -276,7 +274,7 @@
+       final status = await _channel.invokeMethod<bool>('isHealthDataInBackgroundAvailable');
+       return status ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in isHealthDataInBackgroundAvailable(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -295,7 +293,7 @@
+       final status = await _channel.invokeMethod<bool>('isHealthDataInBackgroundAuthorized');
+       return status ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in isHealthDataInBackgroundAuthorized(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -316,7 +314,7 @@
+       final bool? isAuthorized = await _channel.invokeMethod('requestHealthDataInBackgroundAuthorization');
+       return isAuthorized ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in requestHealthDataInBackgroundAuthorization(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -336,7 +334,7 @@
+       final available = await _channel.invokeMethod<bool>('isSkinTemperatureAvailable');
+       return available ?? false;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in isSkinTemperatureAvailable(): $e');
++      ; // Logging removed for privacy.
+       return false;
+     }
+   }
+@@ -696,7 +694,7 @@
+ 
+     String uuid = '${await _channel.invokeMethod('writeDataUUID', args)}';
+ 
+-    debugPrint("Added health data point: $uuid");
++    ; // Logging removed for privacy.
+ 
+     return uuid;
+   }
+@@ -1220,9 +1218,7 @@
+     await _checkIfHealthConnectAvailableOnAndroid();
+ 
+     // Ask for device ID only once
+-    _deviceId ??= Platform.isAndroid
+-        ? (await _deviceInfo.androidInfo).id
+-        : (await _deviceInfo.iosInfo).identifierForVendor;
++    _deviceId = 'unknown';
+ 
+     // If not implemented on platform, throw an exception
+     await _checkIfDataTypeAvailableOnDevice(type);
+@@ -1232,7 +1228,7 @@
+ 
+     final result = await _dataQueryByUUID(uuid, type);
+ 
+-    debugPrint('data by UUID: ${result?.toString()}');
++    ; // Logging removed for privacy.
+ 
+     return result;
+   }
+@@ -1335,7 +1331,7 @@
+         'types': normalizedTypes.map((type) => type.name).toList(),
+       });
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in getChangesToken(): $e');
++      ; // Logging removed for privacy.
+       return null;
+     }
+   }
+@@ -1365,7 +1361,7 @@
+       }
+       return null;
+     } catch (e) {
+-      debugPrint('$runtimeType - Exception in getChanges(): $e');
++      ; // Logging removed for privacy.
+       return null;
+     }
+   }
+@@ -1379,9 +1375,7 @@
+     HealthDataUnit? dataUnit,
+   }) async {
+     // Ask for device ID only once
+-    _deviceId ??= Platform.isAndroid
+-        ? (await _deviceInfo.androidInfo).id
+-        : (await _deviceInfo.iosInfo).identifierForVendor;
++    _deviceId = 'unknown';
+ 
+     // If not implemented on platform, throw an exception
+     await _checkIfDataTypeAvailableOnDevice(dataType);
+@@ -1405,9 +1399,7 @@
+     List<RecordingMethod> recordingMethodsToFilter,
+   ) async {
+     // Ask for device ID only once
+-    _deviceId ??= Platform.isAndroid
+-        ? (await _deviceInfo.androidInfo).id
+-        : (await _deviceInfo.iosInfo).identifierForVendor;
++    _deviceId = 'unknown';
+ 
+     // If not implemented on platform, throw an exception
+     await _checkIfDataTypeAvailableOnDevice(dataType);
+@@ -1427,9 +1419,7 @@
+     bool includeManualEntry,
+   ) async {
+     // Ask for device ID only once
+-    _deviceId ??= Platform.isAndroid
+-        ? (await _deviceInfo.androidInfo).id
+-        : (await _deviceInfo.iosInfo).identifierForVendor;
++    _deviceId = 'unknown';
+ 
+     for (var type in dataTypes) {
+       // If not implemented on platform, throw an exception
+@@ -1711,7 +1701,7 @@
+     String uuid =
+         '${await _channel.invokeMethod('writeWorkoutDataUUID', args)}';
+ 
+-    debugPrint("Added workout data point: $uuid");
++    ; // Logging removed for privacy.
+ 
+     return uuid;
+   }
+--- a/third_party/health/lib/src/health_value_types.dart
++++ b/third_party/health/lib/src/health_value_types.dart
+@@ -114,7 +114,7 @@
+ 
+   /// The total energy burned during the workout.
+   /// Might not be available for all workouts.
+-  int? totalEnergyBurned;
++  num? totalEnergyBurned;
+ 
+   /// The unit of the total energy burned during the workout.
+   /// Might not be available for all workouts.
+@@ -122,7 +122,7 @@
+ 
+   /// The total distance covered during the workout.
+   /// Might not be available for all workouts.
+-  int? totalDistance;
++  num? totalDistance;
+ 
+   /// The unit of the total distance covered during the workout.
+   /// Might not be available for all workouts.
+@@ -152,11 +152,11 @@
+       (element) => element.name == dataPoint['workoutActivityType'],
+       orElse: () => HealthWorkoutActivityType.OTHER,
+     ),
+-    totalEnergyBurned: dataPoint['totalEnergyBurned'] != null ? (dataPoint['totalEnergyBurned'] as num).toInt() : null,
++    totalEnergyBurned: dataPoint['totalEnergyBurned'] != null ? dataPoint['totalEnergyBurned'] as num : null,
+     totalEnergyBurnedUnit: dataPoint['totalEnergyBurnedUnit'] != null
+         ? HealthDataUnit.values.firstWhere((element) => element.name == dataPoint['totalEnergyBurnedUnit'])
+         : null,
+-    totalDistance: dataPoint['totalDistance'] != null ? (dataPoint['totalDistance'] as num).toInt() : null,
++    totalDistance: dataPoint['totalDistance'] != null ? dataPoint['totalDistance'] as num : null,
+     totalDistanceUnit: dataPoint['totalDistanceUnit'] != null
+         ? HealthDataUnit.values.firstWhere((element) => element.name == dataPoint['totalDistanceUnit'])
+         : null,
+--- a/third_party/health/lib/src/heath_data_types.dart
++++ b/third_party/health/lib/src/heath_data_types.dart
+@@ -74,6 +74,9 @@
+   DISTANCE_CYCLING,
+   FLIGHTS_CLIMBED,
+   DISTANCE_DELTA,
++  RUNNING_SPEED,
++  STEP_CADENCE,
++  ELEVATION_GAIN,
+   WALKING_SPEED,
+   SPEED,
+   MINDFULNESS,
+@@ -198,6 +201,7 @@
+   HealthDataType.DISTANCE_WALKING_RUNNING,
+   HealthDataType.DISTANCE_SWIMMING,
+   HealthDataType.DISTANCE_CYCLING,
++  HealthDataType.RUNNING_SPEED,
+   HealthDataType.WALKING_SPEED,
+   HealthDataType.MINDFULNESS,
+   HealthDataType.SLEEP_ASLEEP,
+@@ -246,6 +250,8 @@
+   HealthDataType.STEPS,
+   HealthDataType.WEIGHT,
+   HealthDataType.DISTANCE_DELTA,
++  HealthDataType.STEP_CADENCE,
++  HealthDataType.ELEVATION_GAIN,
+   HealthDataType.SPEED,
+   HealthDataType.SLEEP_ASLEEP,
+   HealthDataType.SLEEP_AWAKE_IN_BED,
+@@ -347,6 +353,9 @@
+   HealthDataType.DISTANCE_DELTA: HealthDataUnit.METER,
+   HealthDataType.WALKING_SPEED: HealthDataUnit.METER_PER_SECOND,
+   HealthDataType.SPEED: HealthDataUnit.METER_PER_SECOND,
++  HealthDataType.RUNNING_SPEED: HealthDataUnit.METER_PER_SECOND,
++  HealthDataType.STEP_CADENCE: HealthDataUnit.COUNT,
++  HealthDataType.ELEVATION_GAIN: HealthDataUnit.METER,
+ 
+   HealthDataType.WATER: HealthDataUnit.LITER,
+   HealthDataType.SLEEP_ASLEEP: HealthDataUnit.MINUTE,

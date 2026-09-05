@@ -1,0 +1,2987 @@
+{
+  "schemaVersion": 1,
+  "activityType": "running",
+  "externalId": "synthetic-1",
+  "source": {
+    "platform": "health_connect",
+    "application": "Garmin Connect",
+    "applicationId": "synthetic.garmin",
+    "device": null
+  },
+  "startedAt": "2026-09-05T09:24:00.000Z",
+  "endedAt": "2026-09-05T09:54:00.000Z",
+  "durationSeconds": 1800.0,
+  "activeDurationSeconds": null,
+  "distanceMeters": 5370.0,
+  "averageSpeedMetersPerSecond": 2.9833333333333334,
+  "averagePaceSecondsPerKm": 335.195530726257,
+  "heartRate": {
+    "averageBpm": 145.0,
+    "maximumBpm": 145.0,
+    "samples": [
+      {
+        "timestamp": "2026-09-05T09:24:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-0"
+      },
+      {
+        "timestamp": "2026-09-05T09:24:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-30"
+      },
+      {
+        "timestamp": "2026-09-05T09:25:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-60"
+      },
+      {
+        "timestamp": "2026-09-05T09:25:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-90"
+      },
+      {
+        "timestamp": "2026-09-05T09:26:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-120"
+      },
+      {
+        "timestamp": "2026-09-05T09:26:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-150"
+      },
+      {
+        "timestamp": "2026-09-05T09:27:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-180"
+      },
+      {
+        "timestamp": "2026-09-05T09:27:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-210"
+      },
+      {
+        "timestamp": "2026-09-05T09:28:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-240"
+      },
+      {
+        "timestamp": "2026-09-05T09:28:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-270"
+      },
+      {
+        "timestamp": "2026-09-05T09:29:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-300"
+      },
+      {
+        "timestamp": "2026-09-05T09:29:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-330"
+      },
+      {
+        "timestamp": "2026-09-05T09:30:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-360"
+      },
+      {
+        "timestamp": "2026-09-05T09:30:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-390"
+      },
+      {
+        "timestamp": "2026-09-05T09:31:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-420"
+      },
+      {
+        "timestamp": "2026-09-05T09:31:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-450"
+      },
+      {
+        "timestamp": "2026-09-05T09:32:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-480"
+      },
+      {
+        "timestamp": "2026-09-05T09:32:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-510"
+      },
+      {
+        "timestamp": "2026-09-05T09:33:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-540"
+      },
+      {
+        "timestamp": "2026-09-05T09:33:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-570"
+      },
+      {
+        "timestamp": "2026-09-05T09:34:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-600"
+      },
+      {
+        "timestamp": "2026-09-05T09:34:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-630"
+      },
+      {
+        "timestamp": "2026-09-05T09:35:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-660"
+      },
+      {
+        "timestamp": "2026-09-05T09:35:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-690"
+      },
+      {
+        "timestamp": "2026-09-05T09:36:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-720"
+      },
+      {
+        "timestamp": "2026-09-05T09:36:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-750"
+      },
+      {
+        "timestamp": "2026-09-05T09:37:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-780"
+      },
+      {
+        "timestamp": "2026-09-05T09:37:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-810"
+      },
+      {
+        "timestamp": "2026-09-05T09:38:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-840"
+      },
+      {
+        "timestamp": "2026-09-05T09:38:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-870"
+      },
+      {
+        "timestamp": "2026-09-05T09:39:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-900"
+      },
+      {
+        "timestamp": "2026-09-05T09:39:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-930"
+      },
+      {
+        "timestamp": "2026-09-05T09:40:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-960"
+      },
+      {
+        "timestamp": "2026-09-05T09:40:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-990"
+      },
+      {
+        "timestamp": "2026-09-05T09:41:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1020"
+      },
+      {
+        "timestamp": "2026-09-05T09:41:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1050"
+      },
+      {
+        "timestamp": "2026-09-05T09:42:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1080"
+      },
+      {
+        "timestamp": "2026-09-05T09:42:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1110"
+      },
+      {
+        "timestamp": "2026-09-05T09:43:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1140"
+      },
+      {
+        "timestamp": "2026-09-05T09:43:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1170"
+      },
+      {
+        "timestamp": "2026-09-05T09:44:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1200"
+      },
+      {
+        "timestamp": "2026-09-05T09:44:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1230"
+      },
+      {
+        "timestamp": "2026-09-05T09:45:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1260"
+      },
+      {
+        "timestamp": "2026-09-05T09:45:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1290"
+      },
+      {
+        "timestamp": "2026-09-05T09:46:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1320"
+      },
+      {
+        "timestamp": "2026-09-05T09:46:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1350"
+      },
+      {
+        "timestamp": "2026-09-05T09:47:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1380"
+      },
+      {
+        "timestamp": "2026-09-05T09:47:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1410"
+      },
+      {
+        "timestamp": "2026-09-05T09:48:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1440"
+      },
+      {
+        "timestamp": "2026-09-05T09:48:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1470"
+      },
+      {
+        "timestamp": "2026-09-05T09:49:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1500"
+      },
+      {
+        "timestamp": "2026-09-05T09:49:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1530"
+      },
+      {
+        "timestamp": "2026-09-05T09:50:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1560"
+      },
+      {
+        "timestamp": "2026-09-05T09:50:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1590"
+      },
+      {
+        "timestamp": "2026-09-05T09:51:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1620"
+      },
+      {
+        "timestamp": "2026-09-05T09:51:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1650"
+      },
+      {
+        "timestamp": "2026-09-05T09:52:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1680"
+      },
+      {
+        "timestamp": "2026-09-05T09:52:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1710"
+      },
+      {
+        "timestamp": "2026-09-05T09:53:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1740"
+      },
+      {
+        "timestamp": "2026-09-05T09:53:30.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1770"
+      },
+      {
+        "timestamp": "2026-09-05T09:54:00.000Z",
+        "value": 145.0,
+        "unit": "bpm",
+        "source": {
+          "platform": "health_connect",
+          "application": "Garmin Connect",
+          "applicationId": "synthetic.garmin",
+          "device": null
+        },
+        "recordId": "hr-1800"
+      }
+    ]
+  },
+  "speedSamples": [
+    {
+      "timestamp": "2026-09-05T09:24:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:24:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:24:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:24:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:24:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:24:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:25:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:26:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:27:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:28:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:29:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:30:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:31:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:32:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:33:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:34:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:35:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:36:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:37:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:38:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:39:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:40:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:41:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:42:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:43:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:44:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:45:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:46:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:47:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:48:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:49:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:50:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:51:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:52:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:10.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:20.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:30.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:40.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:53:50.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    },
+    {
+      "timestamp": "2026-09-05T09:54:00.000Z",
+      "value": 2.9833333333333334,
+      "unit": "metersPerSecond",
+      "source": {
+        "platform": "health_connect",
+        "application": "Garmin Connect",
+        "applicationId": "synthetic.garmin",
+        "device": null
+      },
+      "recordId": "speed-series"
+    }
+  ],
+  "elevation": {
+    "totalGainMeters": null,
+    "samples": []
+  },
+  "laps": [
+    {
+      "startedAt": "2026-09-05T09:24:00.000Z",
+      "endedAt": "2026-09-05T09:29:35.195531Z",
+      "distanceMeters": 1000.0,
+      "estimated": true
+    },
+    {
+      "startedAt": "2026-09-05T09:29:35.195531Z",
+      "endedAt": "2026-09-05T09:35:10.391061Z",
+      "distanceMeters": 1000.0,
+      "estimated": true
+    },
+    {
+      "startedAt": "2026-09-05T09:35:10.391061Z",
+      "endedAt": "2026-09-05T09:40:45.586592Z",
+      "distanceMeters": 1000.0,
+      "estimated": true
+    },
+    {
+      "startedAt": "2026-09-05T09:40:45.586592Z",
+      "endedAt": "2026-09-05T09:46:20.782123Z",
+      "distanceMeters": 1000.0,
+      "estimated": true
+    },
+    {
+      "startedAt": "2026-09-05T09:46:20.782123Z",
+      "endedAt": "2026-09-05T09:51:55.977654Z",
+      "distanceMeters": 1000.0,
+      "estimated": true
+    },
+    {
+      "startedAt": "2026-09-05T09:51:55.977654Z",
+      "endedAt": "2026-09-05T09:54:00.000Z",
+      "distanceMeters": 369.99999999999545,
+      "estimated": true
+    }
+  ],
+  "route": [],
+  "routeStatus": "notRequested",
+  "calories": null,
+  "steps": null,
+  "cadence": {
+    "averageStepsPerMinute": null,
+    "samples": []
+  },
+  "metadata": {
+    "distanceEstimated": false,
+    "distanceMethod": "recorded",
+    "averageSpeedBasis": "elapsedDuration",
+    "heartRateAverageMethod": "sampleMean",
+    "warnings": []
+  }
+}
