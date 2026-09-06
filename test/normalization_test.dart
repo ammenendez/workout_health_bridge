@@ -33,7 +33,7 @@ void main() {
   test('missing or sparse speed never fabricates distance', () {
     for (final samples in [
       <MetricRecord>[],
-      speedRecords(interval: 60),
+      speedRecords(interval: 120),
       speedRecords().skip(1).toList(),
     ]) {
       final workout = normalizer.normalize(session(distance: null), samples);

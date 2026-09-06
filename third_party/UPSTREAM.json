@@ -15,7 +15,7 @@
     "android/src/main/kotlin/cachet/plugins/health/HealthConstants.kt": "e777e99bb9e5e15becdb55e59c7a2e45ee3c092153e3781284a3f8772eb3252b",
     "android/src/main/kotlin/cachet/plugins/health/HealthDataChanges.kt": "268b78b02a5fff1516cfbe62ba06807465e46987c929fb9e9fc05cb7c23e71ec",
     "android/src/main/kotlin/cachet/plugins/health/HealthDataConverter.kt": "946ef936842732031ce8e5bccb26ba50754efb2325746a2539c56a7f902b7ba9",
-    "android/src/main/kotlin/cachet/plugins/health/HealthDataOperations.kt": "fe01fcdf9cc8d4a72566b509ce78a4c867550756c43f4528e6cfe50b1e6f88bb",
+    "android/src/main/kotlin/cachet/plugins/health/HealthDataOperations.kt": "9eb8074b1bbf4230a1efff6ef34513b948c8ab961011d848374fb44f9b4d0253",
     "android/src/main/kotlin/cachet/plugins/health/HealthDataReader.kt": "fc06ee902d28e8b84d07cd8cf16034e1dd6d404e0cf24bd483843ca013674ef8",
     "android/src/main/kotlin/cachet/plugins/health/HealthDataWriter.kt": "6de895a52d3bc2f03b74f69484c49b49cc040ab808d006a4e558b8baa346518a",
     "android/src/main/kotlin/cachet/plugins/health/HealthPlugin.kt": "513db96e1122bf5ca24b1d91c06c160dc7b017b13f11c756c85acf703244bfb6",

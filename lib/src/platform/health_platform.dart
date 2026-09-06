@@ -232,7 +232,7 @@ class HealthWorkoutPlatform extends WorkoutPlatform {
       );
       if (data == null) {
         return RouteResult(
-          _android ? RouteStatus.consentRequired : RouteStatus.noData,
+          _android ? RouteStatus.consentDenied : RouteStatus.noData,
         );
       }
       final locations = data.map((e) {

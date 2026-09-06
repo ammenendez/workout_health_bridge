@@ -23,6 +23,7 @@ class DemoScreen extends StatefulWidget {
 class _DemoScreenState extends State<DemoScreen> {
   final bridge = WorkoutHealthBridge();
   String status = 'Escolha dados simulados ou autorize a leitura no aparelho.';
+  String? routeStatus;
   bool busy = false;
   List<RunningWorkout> workouts = [];
   DateTimeRange period = DateTimeRange(
@@ -137,6 +138,7 @@ class _DemoScreenState extends State<DemoScreen> {
                       if (mounted) {
                         setState(() {
                           workouts = result;
+                          routeStatus = null;
                           status =
                               '${result.length} corrida(s). Ausência de resultados também pode indicar acesso limitado.';
                         });
@@ -169,6 +171,45 @@ class _DemoScreenState extends State<DemoScreen> {
                   Text(
                     'Amostras: ${workout.speedSamples.length} velocidade; ${workout.heartRate?.samples.length ?? 0} FC',
                   ),
+                  if (workout.laps.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Pace por km',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    for (var i = 0; i < workout.laps.length; i++)
+                      Text(
+                        '${i + 1}. ${_formatLapDistance(workout.laps[i].distanceMeters)} — ${_formatPace(workout.laps[i].paceSecondsPerKm)}',
+                      ),
+                  ],
+                  OutlinedButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => run(() async {
+                            final route = await bridge.requestWorkoutRoute(
+                              workout.externalId,
+                            );
+                            if (!mounted) return;
+                            setState(() {
+                              routeStatus = switch (route.status) {
+                                RouteStatus.available =>
+                                  'Rota disponível: ${route.points.length} pontos GPS.',
+                                RouteStatus.consentRequired =>
+                                  'O Health Connect exige consentimento específico; a existência da rota ainda não foi confirmada.',
+                                RouteStatus.consentDenied =>
+                                  'O consentimento da rota não foi concluído; a existência da rota ainda não foi confirmada.',
+                                RouteStatus.noData =>
+                                  'Nenhuma rota GPS foi encontrada para esta corrida.',
+                                RouteStatus.unavailable =>
+                                  'A leitura da rota não está disponível neste aparelho.',
+                                RouteStatus.notRequested =>
+                                  'A rota ainda não foi consultada.',
+                              };
+                            });
+                          }),
+                    icon: const Icon(Icons.route),
+                    label: const Text('Verificar rota GPS'),
+                  ),
                   TextButton(
                     onPressed: () => showDialog<void>(
                       context: context,
@@ -195,9 +236,29 @@ class _DemoScreenState extends State<DemoScreen> {
               ),
             ),
           ),
+        if (routeStatus != null)
+          Card(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(routeStatus!),
+            ),
+          ),
       ],
     ),
   );
+}
+
+String _formatLapDistance(double? meters) => meters == null
+    ? 'distância indisponível'
+    : '${(meters / 1000).toStringAsFixed(2)} km';
+
+String _formatPace(double? secondsPerKm) {
+  if (secondsPerKm == null || !secondsPerKm.isFinite) {
+    return 'pace indisponível';
+  }
+  final totalSeconds = secondsPerKm.round();
+  return '${totalSeconds ~/ 60}:${(totalSeconds % 60).toString().padLeft(2, '0')} min/km';
 }
 
 RunningWorkout syntheticWorkout() {

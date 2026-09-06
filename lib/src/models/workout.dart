@@ -31,6 +31,7 @@ enum RouteStatus {
   available,
   noData,
   consentRequired,
+  consentDenied,
   unavailable,
 }
 
@@ -150,11 +151,13 @@ class WorkoutLap extends JsonValue {
   final DateTime startedAt;
   final DateTime endedAt;
   final double? distanceMeters;
+  final double? paceSecondsPerKm;
   final bool estimated;
   WorkoutLap({
     required DateTime startedAt,
     required DateTime endedAt,
     required this.distanceMeters,
+    this.paceSecondsPerKm,
     this.estimated = false,
   }) : startedAt = startedAt.toUtc(),
        endedAt = endedAt.toUtc() {
@@ -162,12 +165,14 @@ class WorkoutLap extends JsonValue {
       throw ArgumentError('Invalid lap interval');
     }
     nonNegative(distanceMeters, 'distance');
+    nonNegative(paceSecondsPerKm, 'pace');
   }
   factory WorkoutLap.fromJson(Map<String, Object?> json) {
     return WorkoutLap(
       startedAt: jsonDate(json['startedAt']),
       endedAt: jsonDate(json['endedAt']),
       distanceMeters: number(json['distanceMeters']),
+      paceSecondsPerKm: number(json['paceSecondsPerKm']),
       estimated: json['estimated'] as bool,
     );
   }
@@ -176,6 +181,7 @@ class WorkoutLap extends JsonValue {
     'startedAt': startedAt.toUtc().toIso8601String(),
     'endedAt': endedAt.toUtc().toIso8601String(),
     'distanceMeters': distanceMeters,
+    'paceSecondsPerKm': paceSecondsPerKm,
     'estimated': estimated,
   };
 }

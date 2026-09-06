@@ -306,7 +306,7 @@ void main() {
         .setMockMethodCallHandler(channel, (call) async => null);
     expect(
       (await platform.readRoute(session(), requestConsent: true)).status,
-      RouteStatus.consentRequired,
+      RouteStatus.consentDenied,
     );
   });
   test('history/background and changes metadata', () async {

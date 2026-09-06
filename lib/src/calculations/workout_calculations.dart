@@ -40,19 +40,52 @@ class WorkoutCalculations {
   static List<WorkoutLap> kilometerSplits(
     List<MetricSample> samples,
     DateTime start,
-    DateTime end,
-  ) {
-    final total = estimateDistance(samples, start, end);
-    if (total == null || total <= 0) return [];
+    DateTime end, {
+    double? officialDistanceMeters,
+  }) {
+    if (samples.length < 2 || !end.isAfter(start)) return [];
+    final ordered =
+        samples
+            .where(
+              (s) => !s.timestamp.isBefore(start) && !s.timestamp.isAfter(end),
+            )
+            .toList()
+          ..sort((a, b) => a.timestamp.compareTo(b.timestamp));
+    if (ordered.length < 2) return [];
+    final points = <MetricSample>[
+      if (ordered.first.timestamp != start)
+        MetricSample(
+          timestamp: start,
+          value: ordered.first.value,
+          unit: ordered.first.unit,
+          source: ordered.first.source,
+          recordId: ordered.first.recordId,
+        ),
+      ...ordered,
+      if (ordered.last.timestamp != end)
+        MetricSample(
+          timestamp: end,
+          value: ordered.last.value,
+          unit: ordered.last.unit,
+          source: ordered.last.source,
+          recordId: ordered.last.recordId,
+        ),
+    ];
+    final rawTotal = estimateDistance(points, start, end);
+    if (rawTotal == null || rawTotal <= 0) return [];
+    final total = officialDistanceMeters != null && officialDistanceMeters > 0
+        ? officialDistanceMeters
+        : rawTotal;
+    final scale = total / rawTotal;
     final laps = <WorkoutLap>[];
     var cumulative = 0.0;
     var target = 1000.0;
     var lapStart = start;
     for (var i = 1; i < samples.length; i++) {
-      final a = samples[i - 1];
-      final b = samples[i];
+      final a = points[i - 1];
+      final b = points[i];
       final seconds = b.timestamp.difference(a.timestamp).inMicroseconds / 1e6;
-      final area = (a.value + b.value) / 2 * seconds;
+      final area = (a.value + b.value) / 2 * seconds * scale;
       while (target <= cumulative + area + 1e-8) {
         final needed = target - cumulative;
         var lo = 0.0;
@@ -60,7 +93,9 @@ class WorkoutCalculations {
         // Monotone integral; bisection also handles deceleration and zero speed.
         for (var n = 0; n < 50; n++) {
           final t = (lo + hi) / 2;
-          final d = a.value * t + (b.value - a.value) * t * t / (2 * seconds);
+          final d =
+              (a.value * t + (b.value - a.value) * t * t / (2 * seconds)) *
+              scale;
           if (d < needed) {
             lo = t;
           } else {
@@ -76,6 +111,7 @@ class WorkoutCalculations {
               startedAt: lapStart,
               endedAt: at,
               distanceMeters: 1000,
+              paceSecondsPerKm: at.difference(lapStart).inMicroseconds / 1e6,
               estimated: true,
             ),
           );
@@ -92,6 +128,8 @@ class WorkoutCalculations {
           startedAt: lapStart,
           endedAt: end,
           distanceMeters: remainder,
+          paceSecondsPerKm:
+              end.difference(lapStart).inMicroseconds / 1e6 * 1000 / remainder,
           estimated: true,
         ),
       );

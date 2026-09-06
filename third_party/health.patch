@@ -181,7 +181,26 @@
                  result.success(false)
              }
          }
-@@ -337,7 +328,7 @@
+@@ -323,7 +314,10 @@
+                 val sessionWrite =
+                     HealthPermission.getWritePermission(ExerciseSessionRecord::class)
+                 when (access) {
+-                    0 -> permList.add(sessionRead)
++                    0 -> {
++                        permList.add(sessionRead)
++                        permList.add(HealthPermission.PERMISSION_READ_EXERCISE_ROUTES)
++                    }
+                     1 -> {
+                         permList.add(HealthPermission.PERMISSION_WRITE_EXERCISE_ROUTE)
+                         permList.add(sessionWrite)
+@@ -331,13 +325,14 @@
+                     else -> {
+                         permList.add(sessionRead)
+                         permList.add(sessionWrite)
++                        permList.add(HealthPermission.PERMISSION_READ_EXERCISE_ROUTES)
+                         permList.add(HealthPermission.PERMISSION_WRITE_EXERCISE_ROUTE)
+                     }
+                 }
                  continue
              }
              if (!HealthConstants.mapToType.containsKey(typeKey)) {

@@ -314,7 +314,10 @@ class HealthDataOperations(
                 val sessionWrite =
                     HealthPermission.getWritePermission(ExerciseSessionRecord::class)
                 when (access) {
-                    0 -> permList.add(sessionRead)
+                    0 -> {
+                        permList.add(sessionRead)
+                        permList.add(HealthPermission.PERMISSION_READ_EXERCISE_ROUTES)
+                    }
                     1 -> {
                         permList.add(HealthPermission.PERMISSION_WRITE_EXERCISE_ROUTE)
                         permList.add(sessionWrite)
@@ -322,6 +325,7 @@ class HealthDataOperations(
                     else -> {
                         permList.add(sessionRead)
                         permList.add(sessionWrite)
+                        permList.add(HealthPermission.PERMISSION_READ_EXERCISE_ROUTES)
                         permList.add(HealthPermission.PERMISSION_WRITE_EXERCISE_ROUTE)
                     }
                 }

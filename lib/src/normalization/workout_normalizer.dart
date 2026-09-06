@@ -157,10 +157,13 @@ class WorkoutNormalizer {
       ),
       laps: workout.laps.isNotEmpty
           ? workout.laps
+          : (recordedDistance == null && estimated == null)
+          ? const []
           : WorkoutCalculations.kilometerSplits(
               speed,
               workout.start,
               workout.end,
+              officialDistanceMeters: recordedDistance ?? estimated,
             ),
       route: filteredRoute,
       routeStatus: route?.status ?? RouteStatus.notRequested,
