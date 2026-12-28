@@ -14,11 +14,10 @@ void main() {
     end: end,
     dataTypes: WorkoutHealthBridge.defaultDataTypes,
   );
-  test('availability and partial permissions preserve session', () async {
-    platform.states[WorkoutDataType.heartRate] = AccessState.denied;
+  test('availability and minimum permissions preserve session', () async {
     expect(await bridge.isAvailable(), true);
     final report = await bridge.requestPermissions();
-    expect(report.isPartial, true);
+    expect(report.isPartial, false);
     expect(report.canReadSessions, true);
     expect((await read()).single.distanceMeters, 5370);
     expect(platform.requests, 1);

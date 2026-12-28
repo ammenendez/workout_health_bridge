@@ -45,8 +45,11 @@ class DiagnosticsReport extends JsonValue {
 }
 
 class WorkoutBridgeException implements Exception {
-  const WorkoutBridgeException(this.code);
+  const WorkoutBridgeException(this.code, {this.diagnostic});
   final String code;
+  final String? diagnostic;
   @override
-  String toString() => 'WorkoutBridgeException($code)';
+  String toString() => diagnostic == null
+      ? 'WorkoutBridgeException($code)'
+      : 'WorkoutBridgeException($code: $diagnostic)';
 }

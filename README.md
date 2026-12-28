@@ -58,7 +58,7 @@ Other methods: `checkPermissions`, `getWorkoutById`, `diagnostics`,
 `requestWorkoutRoute`, `requestHistoryPermission`, `requestBackgroundPermission`,
 `createChangesToken` and `getChanges`. See [API semantics](docs/architecture.md).
 Routes, calories, steps, cadence and elevation gain are opt-in. Default permissions
-are sessions, distance, speed and heart rate, all read-only.
+are sessions and distance, all read-only by default. The bridge can still model speed and other metrics when an integrator explicitly opts into them.
 
 ## Normalized data
 

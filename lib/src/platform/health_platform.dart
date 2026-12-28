@@ -128,19 +128,27 @@ class HealthWorkoutPlatform extends WorkoutPlatform {
           v.workoutActivityType ==
               h.HealthWorkoutActivityType.RUNNING_TREADMILL,
       distanceMeters: !_android && v.totalDistanceUnit == h.HealthDataUnit.METER
-          ? v.totalDistance?.toDouble()
+          ? _nonNegativeFinite(v.totalDistance)
           : null,
-      calories:
-          !_android && v.totalEnergyBurnedUnit == h.HealthDataUnit.KILOCALORIE
-          ? v.totalEnergyBurned?.toDouble()
+      calories: !_android &&
+              v.totalEnergyBurnedUnit == h.HealthDataUnit.KILOCALORIE
+          ? _nonNegativeFinite(v.totalEnergyBurned)
           : null,
-      steps: !_android ? v.totalSteps : null,
+      steps: !_android ? _nonNegativeInt(v.totalSteps) : null,
       laps: laps,
       activeDurationSeconds: (details['activeDurationSeconds'] as num?)
           ?.toDouble(),
       elevationGainMeters: (details['elevationGainMeters'] as num?)?.toDouble(),
     );
   }
+
+  double? _nonNegativeFinite(num? value) {
+    final result = value?.toDouble();
+    return result != null && result.isFinite && result >= 0 ? result : null;
+  }
+
+  int? _nonNegativeInt(int? value) =>
+      value != null && value >= 0 ? value : null;
 
   @override
   Future<WorkoutPage> readSessions(

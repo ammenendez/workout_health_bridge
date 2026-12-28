@@ -331,15 +331,11 @@ class RunningWorkout extends JsonValue {
         activeDurationSeconds! > durationSeconds) {
       throw ArgumentError('Invalid active duration');
     }
-    for (final v in [
-      distanceMeters,
-      averageSpeedMetersPerSecond,
-      averagePaceSecondsPerKm,
-      calories,
-      steps,
-    ]) {
-      nonNegative(v, 'workout metric');
-    }
+    nonNegative(distanceMeters, 'distance');
+    nonNegative(averageSpeedMetersPerSecond, 'average speed');
+    nonNegative(averagePaceSecondsPerKm, 'average pace');
+    nonNegative(calories, 'calories');
+    nonNegative(steps, 'steps');
     if (speedSamples.any((s) => s.unit != MetricUnit.metersPerSecond)) {
       throw ArgumentError('Expected meters per second');
     }

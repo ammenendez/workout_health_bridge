@@ -18,8 +18,6 @@ class WorkoutHealthBridge {
   static const defaultDataTypes = {
     WorkoutDataType.session,
     WorkoutDataType.distance,
-    WorkoutDataType.speed,
-    WorkoutDataType.heartRate,
   };
 
   Future<T> _guard<T>(String code, Future<T> Function() operation) async {
@@ -27,9 +25,12 @@ class WorkoutHealthBridge {
       return await operation();
     } on WorkoutBridgeException {
       rethrow;
-    } catch (_) {
+    } catch (error) {
       _issues.add(code);
-      throw WorkoutBridgeException(code);
+      final diagnostic = error is ArgumentError
+          ? error.message.toString()
+          : error.runtimeType.toString();
+      throw WorkoutBridgeException(code, diagnostic: diagnostic);
     }
   }
 
